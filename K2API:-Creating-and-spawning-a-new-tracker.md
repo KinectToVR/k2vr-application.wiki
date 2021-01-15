@@ -46,7 +46,11 @@ For example, you can create a poll of trackers and call update functions just re
  while updating them somewhere in the background, that may be kind of useful later, huh?)<br><br>
  Tracker's id will be greater than ```-1``` when it was successfully added.<br>
  When you've tried to add a tracker with the same serial number, <br>
- it would be rejected and the function would return ```-1``` to you.
+ it would be rejected and the function would return ```-1``` to you.<br><br>
+If everything went okay, the server should output something like this in its log:
+```log
+New tracker added! Serial: /devices/Trackeror2000/YunYunTracker Role: TrackerRole_None
+```
 
  ## Activating the tracker
 
@@ -57,4 +61,8 @@ To activate your tracker you'll need its id, which you have grabbed at its const
 k2_api::connect_tracker(tracker_id);
 ```
 This function should return ```true``` if the operation was successful or ```false``` if it has failed.<br>
-Now your tracker is visible and ~~fully exposed~~ running the update thread in the background.
+Now your tracker is visible and ~~fully exposed~~ running the update thread in the background.<br><br>
+If everything went okay, the server should output something like this in its log:
+```log
+Tracker id: 0 state has been set to: 1
+```
