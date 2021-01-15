@@ -52,4 +52,4 @@ New tracker should have serial ```/devices/KinectToVR/YunYunTrack``` and role hi
 although role hint is not the tracker's role itself - that setting you should set manually this time.<br><br>
 For further documentation please refer to ```KinectToVR_API.h``` and ```k2vr-application```'s wiki pages.<br>
 I will try updating the wiki when I'm making bigger changes, but the best option is to ask on KinectToVR's Discord.<br>
-Each function in the API is documented in the wiki with a prefix ```K2API/```.
+Each function in the API is documented in the wiki with a prefix ```K2API:```.
