@@ -49,7 +49,7 @@ thanks to Visual Studio we can keep it by launching our app with ```Ctrl+F5``` o
 When you've run the sample project and all commands have finished successfully, <br>
 you should see the new tracker in your SteamVR devices tab and in the ```Manage Vive Trackers``` tab.<br>
 New tracker should have serial ```/devices/KinectToVR/YunYunTrack``` and role hint ```TrackerRole_LeftFoot```,<br>
-although role hint is not the tracker's role itself - that setting you should set manually this time.<br><br>
+role hint is changing the tracker's role itself - in new OpenVR it's related to the device type.<br><br>
 For further documentation please refer to ```KinectToVR_API.h``` and ```k2vr-application```'s wiki pages.<br>
 I will try updating the wiki when I'm making bigger changes, but the best option is to ask on KinectToVR's Discord.<br>
 Each function in the API is documented in the wiki with a prefix ```K2API:```.
