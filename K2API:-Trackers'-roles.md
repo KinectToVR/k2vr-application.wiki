@@ -1,7 +1,7 @@
 ## Trackers' roles enumeration for OpenVR
 Trackers' roles in OpenVR are presenting like this:<br>
 (At least those in general, not in OpenVR API,<br>
-those are like ```tracker_role_``` then role in lowercase)
+those are like ```vive_tracker_``` then role in lowercase)
 - "TrackerRole_Handed"
 - "TrackerRole_LeftFoot"
 - "TrackerRole_RightFoot"
