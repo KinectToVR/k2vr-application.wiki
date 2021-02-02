@@ -18,7 +18,7 @@ those are like ```vive_tracker_``` then role in lowercase)
 
 When you're updating the tracker's data or creating a new tracker object,<br>
 this will be available to set in ```role``` property.<br>
-You can select one role from ```KinectToVR_API.h```, ```ITrackerType``` enum.<br>
+You can select one role from ```K2Objects.h```, ```ITrackerType``` enum.<br>
 ```ITrackerType_String``` is wrapping roles to OpenVR API used type, described upper.
 
 Due to current API construction (and probably OpenVR), you cannot change the tracker's role <br>
