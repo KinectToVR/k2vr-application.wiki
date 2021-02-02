@@ -1,5 +1,7 @@
 ## Trackers' roles enumeration for OpenVR
-Trackers' roles in OpenVR are presenting like this:
+Trackers' roles in OpenVR are presenting like this:<br>
+(At least those in general, not in OpenVR API,<br>
+those are like ```tracker_role_``` then role in lowercase)
 - "TrackerRole_Handed"
 - "TrackerRole_LeftFoot"
 - "TrackerRole_RightFoot"
@@ -14,12 +16,13 @@ Trackers' roles in OpenVR are presenting like this:
 - "TrackerRole_Camera"
 - "TrackerRole_Keyboard"
 
-And the same goes for our custom tracker.<br>
-(Actually, it will need a lowercase and underscore for formatting)<br>
 When you're updating the tracker's data or creating a new tracker object,<br>
 this will be available to set in ```role``` property.<br>
-Be aware that every other string except those upper will lead to registering the tracker as handed.<br>
+You can select one role from ```KinectToVR_API.h```, ```ITrackerType``` enum.<br>
+```ITrackerType_String``` is wrapping roles to OpenVR API used type, described upper.
 
-Due to current API construction, you cannot change the tracker's role or serial after adding<br>
-it to OpenVR's device list, that is - activating it / setting it's ```state``` to ```true``` for the first time.<br>
-In wiki examples we're using role ```None```, but actually it could be anything other than these described upper.
+Due to current API construction (and probably OpenVR), you cannot change the tracker's role <br>
+or serial after adding<br> it to OpenVR's device list, that is - activating it / <br>
+setting it's ```state``` to ```true``` for the first time.<br>
+In wiki examples we're using role ```Tracker_LeftFoot```, but actually it could be anything you want, <br>
+as long as it's in the enum.
