@@ -46,14 +46,14 @@ Although, you can only do this until you spawn your new tracker by setting its s
 k2_api::update_tracker_data(id,
 		K2Objects::K2TrackerData( // Constructed at the call itself
 			"/devices/Trackeror2000/YunYunTracker", 
-			"TrackerRole_None"));
+			Tracker_Handed));
 ```
 This function will return the tracker's id if it was successful or -1 for failure.<br>
 As said before, you can also construct some object to update the tracker later:
 ```c++
 auto data = K2Objects::K2TrackerData(
 			"/devices/Trackeror2000/YunYunTracker", // Serial
-			"TrackerRole_None"); // Role hint
+			Tracker_Handed); // Tracker's role, see other pages
 
 k2_api::update_tracker_data(id, data); // Now update
 ```
@@ -64,7 +64,7 @@ auto tracker = K2Objects::K2TrackerBase();
 
 // Some time later
 tracker.data.serial = "/devices/Trackeror2000/YunYunTracker";
-tracker.data.role = "TrackerRole_None";
+tracker.data.role = Tracker_Handed;
 
 // Some time later
 k2_api::update_tracker_data(id, tracker.data);
@@ -73,7 +73,7 @@ At the end, you can also construct a ```K2Objects::K2DataPacket``` and give it a
 ```c++
 K2Objects::K2DataPacket packet;
 packet.serial = "/devices/Trackeror2000/YunYunTracker";
-packet.role = "TrackerRole_None";
+packet.role = Tracker_Handed;
 packet.millisFromNow = 1000;
 ```
 Here, after calling ```k2_api::update_tracker_data```, the tracker will update its data right after waiting 1000 milliseconds.
