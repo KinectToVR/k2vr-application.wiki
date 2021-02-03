@@ -14,10 +14,10 @@ K2Objects::K2TrackerBase base_tracker(
 			glm::vec3(1, 0, 1)), 
 		K2Objects::K2TrackerData(
 			"/devices/Trackeror2000/YunYunTracker", 
-			"TrackerRole_None"));
+			Tracker_Handed));
 ```
 This tracker will be turned +90 degrees up-down and one meter to the side + one meter to the front.<br>
-Furthermore, we gave it a superior serial number and role ```None```! And all this just at the construction.<br>
+Furthermore, we gave it a superior serial number and role ```Tracker_Handed```! And all this just at the construction.<br>
 (You can also not be constructing an object like that and pass tracker right to the creating function - see lower)
 
 ## Adding new tracker to SteamVR
@@ -29,7 +29,8 @@ k2_api::add_tracker(base_tracker);
 ```
 Remember to grab the output from this function, it's our new tracker's id!<br>
 You can also add the new tracker all alone without the tracker object, <br>
-let's assume you want to add previous ```YunYunTracker``` just by itself, without that useless object.
+let's assume you want to add the previous ```YunYunTracker``` just by itself, <br>
+without creating an additional object.
 ```c++
 k2_api::add_tracker(
     K2Objects::K2TrackerBase(
@@ -38,7 +39,7 @@ k2_api::add_tracker(
 			glm::vec3(1, 0, 1)), 
 		K2Objects::K2TrackerData(
 			"/devices/Trackeror2000/YunYunTracker", 
-			"TrackerRole_None")));
+			Tracker_Handed)));
 ```
 Yeah, we've just done the same but without creating another const object you won't use later.<br>
 (Actually, you can use it for initializing multiple trackers, and it's kinda useful for maintaining more than one tracker.<br>
@@ -49,7 +50,7 @@ For example, you can create a poll of trackers and call update functions just re
  it would be rejected and the function would return ```-1``` to you.<br><br>
 If everything went okay, the server should output something like this in its log:
 ```log
-New tracker added! Serial: /devices/Trackeror2000/YunYunTracker Role: TrackerRole_None
+New tracker added! Serial: /devices/Trackeror2000/YunYunTracker Role: TrackerRole_Handed
 ```
 
  ## Activating the tracker
