@@ -22,7 +22,7 @@ You can select one role from ```K2Objects.h```, ```ITrackerType``` enum.<br>
 ```ITrackerType_String``` is wrapping roles to OpenVR API used type, described upper.
 
 Due to current API construction (and probably OpenVR), you cannot change the tracker's role <br>
-or serial after adding<br> it to OpenVR's device list, that is - activating it / <br>
+or serial after adding it to OpenVR's device list, that is - activating it / <br>
 setting it's ```state``` to ```true``` for the first time.<br>
 In wiki examples we're using role ```Tracker_LeftFoot```, but actually it could be anything you want, <br>
 as long as it's in the enum.
