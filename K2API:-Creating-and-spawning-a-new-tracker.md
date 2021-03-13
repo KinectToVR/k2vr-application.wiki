@@ -1,20 +1,20 @@
-## Creating a new tracker with K2Objects::K2TrackerBase
+## Creating a new tracker with ktvr::K2TrackerBase
 
 You're now ready to create and connect your fist tracker with K2API!<br>
-You should create a new K2Objects::K2TrackerBase or use its constructor.
+You should create a new ktvr::K2TrackerBase or use its constructor.
 ```c++
-K2Objects::K2TrackerBase base_tracker;
+ktvr::K2TrackerBase base_tracker;
 ```
 This one will create us a tracker with empty serial, role and 0 position and orientation.<br>
 Although, if you want to create nonepmty tracker you can do:
 ```c++
-K2Objects::K2TrackerBase base_tracker(
-		K2Objects::K2TrackerPose(
+ktvr::K2TrackerBase base_tracker(
+		ktvr::K2TrackerPose(
 			glm::quat(glm::vec3(glm::radians(90), 0, 0)), 
 			glm::vec3(1, 0, 1)), 
-		K2Objects::K2TrackerData(
+		ktvr::K2TrackerData(
 			"/devices/Trackeror2000/YunYunTracker", 
-			Tracker_Handed));
+			ktvr::Tracker_Handed));
 ```
 This tracker will be turned +90 degrees up-down and one meter to the side + one meter to the front.<br>
 Furthermore, we gave it a superior serial number and role ```Tracker_Handed```! And all this just at the construction.<br>
@@ -25,19 +25,19 @@ Furthermore, we gave it a superior serial number and role ```Tracker_Handed```! 
 When you finally have your tracker object, you can add it to the trackers poll.<br>
 Simply call this, and K2Driver will register it right away inside itself.
 ```c++
-k2_api::add_tracker(base_tracker);
+ktvr::add_tracker(base_tracker);
 ```
 Remember to grab the output from this function, it's our new tracker's id!<br>
 You can also add the new tracker all alone without the tracker object, <br>
 let's assume you want to add the previous ```YunYunTracker``` just by itself, <br>
 without creating an additional object.
 ```c++
-k2_api::add_tracker(
-    K2Objects::K2TrackerBase(
-		K2Objects::K2TrackerPose(
+ktvr::add_tracker(
+    ktvr::K2TrackerBase(
+		ktvr::K2TrackerPose(
 			glm::quat(glm::vec3(glm::radians(90), 0, 0)), 
 			glm::vec3(1, 0, 1)), 
-		K2Objects::K2TrackerData(
+		ktvr::K2TrackerData(
 			"/devices/Trackeror2000/YunYunTracker", 
 			Tracker_Handed)));
 ```
@@ -59,7 +59,7 @@ New tracker added! Serial: /devices/Trackeror2000/YunYunTracker Role: TrackerRol
  The first time you're activating a tracker, K2Driver automatically adds it to SteamVR's device list.<br>
 To activate your tracker you'll need its id, which you have grabbed at its construction.
 ```c++
-k2_api::connect_tracker(tracker_id);
+ktvr::connect_tracker(tracker_id);
 ```
 This function should return ```true``` if the operation was successful or ```false``` if it has failed.<br>
 Now your tracker is visible and ~~fully exposed~~ running the update thread in the background.<br><br>
