@@ -2,24 +2,24 @@
 After you have successfully created and connected your tracker, you're ready to update its position.<br>
 You can either create a new pose object or just cast one at the function all.<br>
 ```c++
-k2_api::update_tracker_pose(id,
-		K2Objects::K2TrackerPose( // Constructed at the call itself
+ktvr::update_tracker_pose(id,
+		ktvr::K2TrackerPose( // Constructed at the call itself
 			glm::quat(glm::vec3(0.f, glm::radians(90.f), 0.f)),
 			glm::vec3(1.f, 1.f, 0.f)));
 ```
 This function will return the tracker's id if it was successful or -1 for failure.<br>
 As said before, you can also construct some object to update the tracker later:
 ```c++
-auto pose = K2Objects::K2TrackerPose(
+auto pose = ktvr::K2TrackerPose(
     glm::quat(glm::vec3(0.f, glm::radians(90.f), 0.f)), // Orienatation
     glm::vec3(1.f, 1.f, 0.f)); // Position
 
-k2_api::update_tracker_pose(id, pose); // Now update
+ktvr::update_tracker_pose(id, pose); // Now update
 ```
-Anyway, you can also create a ```K2Objects::K2TrackerBase``` and overwrite its internal position and orientation,<br>
+Anyway, you can also create a ```ktvr::K2TrackerBase``` and overwrite its internal position and orientation,<br>
 and when needed you can poll data from it, straight to the function call.
 ```c++
-auto tracker = K2Objects::K2TrackerBase();
+auto tracker = ktvr::K2TrackerBase();
 
 // Some time later
 tracker.pose.position = glm::vec3(1.f, 1.f, 0.f);
@@ -27,53 +27,98 @@ tracker.pose.orientation =
     glm::quat(glm::vec3(0.f, glm::radians(90.f), 0.f));
 
 // Some time later
-k2_api::update_tracker_pose(id, tracker.pose);
+ktvr::update_tracker_pose(id, tracker.pose);
 ```
-At the end, you can also construct a ```K2Objects::K2PosePacket``` and give it a time offset in which the tracker should update.<br>
+At the end, you can also construct a ```ktvr::K2PosePacket``` and give it a time offset in which the tracker should update.<br>
 ```c++
-K2Objects::K2PosePacket packet;
+ktvr::K2PosePacket packet;
 packet.orientation = glm::quat(1.f, 0.f, 0.f, 0.f);
 packet.position = glm::vec3(0.f, 0.f, 0.f);
 packet.millisFromNow = 1000;
 ```
-Here, after calling ```k2_api::update_tracker_pose```, the tracker will update its pose right after waiting 1000 milliseconds.
+Here, after calling ```ktvr::update_tracker_pose```, the tracker will update its pose right after waiting 1000 milliseconds.
 
 ## Updating tracker's data (Directly and with K2TrackerBase object)
 After you have successfully created your tracker, you're ready to update its data.<br>
 You can either create a new data object or just cast one at the function all.<br>
 Although, you can only do this until you spawn your new tracker by setting its state to ```true```!
 ```c++
-k2_api::update_tracker_data(id,
-		K2Objects::K2TrackerData( // Constructed at the call itself
+ktvr::update_tracker_data(id,
+		ktvr::K2TrackerData( // Constructed at the call itself
 			"/devices/Trackeror2000/YunYunTracker", 
 			Tracker_Handed));
 ```
 This function will return the tracker's id if it was successful or -1 for failure.<br>
 As said before, you can also construct some object to update the tracker later:
 ```c++
-auto data = K2Objects::K2TrackerData(
+auto data = ktvr::K2TrackerData(
 			"/devices/Trackeror2000/YunYunTracker", // Serial
 			Tracker_Handed); // Tracker's role, see other pages
 
-k2_api::update_tracker_data(id, data); // Now update
+ktvr::update_tracker_data(id, data); // Now update
 ```
-Anyway, you can also create a ```K2Objects::K2TrackerBase``` and overwrite its internal data,<br>
+Anyway, you can also create a ```ktvr::K2TrackerBase``` and overwrite its internal data,<br>
 and when needed you can poll data from it, straight to the function call.
 ```c++
-auto tracker = K2Objects::K2TrackerBase();
+auto tracker = ktvr::K2TrackerBase();
 
 // Some time later
 tracker.data.serial = "/devices/Trackeror2000/YunYunTracker";
 tracker.data.role = Tracker_Handed;
 
 // Some time later
-k2_api::update_tracker_data(id, tracker.data);
+ktvr::update_tracker_data(id, tracker.data);
 ```
-At the end, you can also construct a ```K2Objects::K2DataPacket``` and give it a time offset in which the tracker should update.<br>
+At the end, you can also construct a ```ktvr::K2DataPacket``` and give it a time offset in which the tracker should update.<br>
 ```c++
-K2Objects::K2DataPacket packet;
+ktvr::K2DataPacket packet;
 packet.serial = "/devices/Trackeror2000/YunYunTracker";
 packet.role = Tracker_Handed;
 packet.millisFromNow = 1000;
 ```
-Here, after calling ```k2_api::update_tracker_data```, the tracker will update its data right after waiting 1000 milliseconds.
+Here, after calling ```ktvr::update_tracker_data```, the tracker will update its data right after waiting 1000 milliseconds.
+
+## Updating whole tracker (Directly and with K2TrackerBase object)
+After you have successfully created and connected your tracker, or either if you haven't connected it yet, you still can update it.<br>
+You should use a base object for this. It will have its id set.<br>
+```c++
+auto tracker = ktvr::K2TrackerBase();
+
+// Add the tracker, K2API will overwrite it's id
+ktvr::add_tracker(tracker);
+
+// Change its pose
+tracker.pose.position = glm::vec3(1.f, 1.f, 0.f);
+tracker.pose.orientation = 
+    glm::quat(glm::vec3(0.f, glm::radians(90.f), 0.f));
+
+// Change its data, will happen only if it's not added yet
+tracker.data.serial = "/devices/Trackeror2000/YunYunTracker";
+tracker.data.role = Tracker_Handed;
+
+// Change its data, can happen normally, let's say we want to turn it off
+tracker.data.isActive = false;
+
+// Update it
+ktvr::update_tracker_data(tracker);
+```
+Here, tracker will update everything it can.<br>
+Such an action should take about 3-4ms, since it will send 2 messages.<Br>
+
+
+Of course, you can check if the action succeed.<br>
+After calling any commnad, you can check if it returned success with<br>
+checking the ```success``` bool. You may also check the type.
+```c++
+// Let's say we were updating a tracker.
+auto response = ktvr::update_tracker_data(tracker);
+
+// Check if there was an error
+std::cout << response.success ? "Success updating the tracker!" :
+    "Failure updating the tracker!";
+
+// Check for the message type
+std::cout << response.messageType == ktvr::K2ResponseMessage_Invalid ? 
+    "Failure updating the tracker, the response had invalid type!" :
+    "Message type was not invalid, type code: " + std::to_string(response.messageType);
+```
