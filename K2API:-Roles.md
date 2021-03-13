@@ -18,11 +18,11 @@ those are like ```vive_tracker_``` then role in lowercase)
 
 When you're updating the tracker's data or creating a new tracker object,<br>
 this will be available to set in ```role``` property.<br>
-You can select one role from ```K2Objects.h```, ```ITrackerType``` enum.<br>
-```ITrackerType_String``` is wrapping roles to OpenVR API used type, described upper.
+You can select one role from ```KinectToVR_API.h```, ```ktvr::ITrackerType``` enum.<br>
+```ktvr::ITrackerType_String``` is wrapping roles to OpenVR API used type, described upper.
 
 Due to current API construction (and probably OpenVR), you cannot change the tracker's role <br>
 or serial after adding it to OpenVR's device list, that is - activating it / <br>
 setting it's ```state``` to ```true``` for the first time.<br>
-In wiki examples we're using role ```Tracker_LeftFoot```, but actually it could be anything you want, <br>
-as long as it's in the enum.
+In wiki examples we're using role ```ktvr::Tracker_LeftFoot```, but actually it could be anything you want, <br>
+of course anything we want it to be, as long as it is described in the ```ktvr::ITrackerType``` enum.
