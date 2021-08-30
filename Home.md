@@ -1,4 +1,4 @@
-## Welcome to the k2vr-application wiki!
+## Welcome to the KinectToVR-K2APP wiki!
 
 Wiki is up-to-date as of dff6aa8 on K2APP and 095809b on KTVR@experiments.
 
