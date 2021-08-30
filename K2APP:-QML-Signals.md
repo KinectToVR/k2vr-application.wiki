@@ -1,8 +1,8 @@
-## How does QML communicate with C++ in KinectToVR?
+## How does QML communicate with C++ in KinectToVR-K2APP?
 
 To get or set some property of a QML object, you can just use C++ Qt libraries,<br>
 to find a QML object in a context, and then set or read its property.<br>
-But what when you want to call some C++ function from QML? This is how it's done in KinectToVR.<br>
+But what when you want to call some C++ function from QML? This is how it's done in K2APP.<br>
 
 To call a C++ function from QML, I am using a class ```signalHandler```, registered in QML as ```_cppContext```.<br>
 To send a single message, QML is going to call ```_cppContext.cppSlot("message")```, <br>
