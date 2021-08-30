@@ -4,16 +4,17 @@ You can either create a new pose object or just cast one at the function all.<br
 ```c++
 ktvr::update_tracker_pose(id,
 		ktvr::K2TrackerPose( // Constructed at the call itself
-			glm::quat(glm::vec3(0.f, glm::radians(90.f), 0.f)),
-			glm::vec3(1.f, 1.f, 0.f)));
+			Eigen::Quaternionf(0.707, 0.0, 0.707, 0.0), // same as 0,PI/2,0
+			Eigen::Vector3f(1, 1, 0)));
 ```
 This function will return the tracker's id if it was successful or -1 for failure.<br>
 As said before, you can also construct some object to update the tracker later:
 ```c++
 auto pose = ktvr::K2TrackerPose(
-    glm::quat(glm::vec3(0.f, glm::radians(90.f), 0.f)), // Orienatation
-    glm::vec3(1.f, 1.f, 0.f)); // Position
+    Eigen::Quaternionf(0.707, 0.0, 0.707, 0.0), // Orienatation
+    Eigen::Vector3f(1, 1, 0)); // Position
 
+// Note: this may fail to compile if converting constructor isn't registered
 ktvr::update_tracker_pose(id, pose); // Now update
 ```
 Anyway, you can also create a ```ktvr::K2TrackerBase``` and overwrite its internal position and orientation,<br>
@@ -22,18 +23,21 @@ and when needed you can poll data from it, straight to the function call.
 auto tracker = ktvr::K2TrackerBase();
 
 // Some time later
-tracker.pose.position = glm::vec3(1.f, 1.f, 0.f);
-tracker.pose.orientation = 
-    glm::quat(glm::vec3(0.f, glm::radians(90.f), 0.f));
+tracker.pose.position = Eigen::Vector3f(1, 1, 0);
+tracker.pose.orientation = Eigen::Quaternionf(0.707, 0.0, 0.707, 0.0);
 
 // Some time later
+// Note: this may fail to compile if converting constructor isn't registered
 ktvr::update_tracker_pose(id, tracker.pose);
+
+// Note: you may also use converting constructors if they're registered
+ktvr::update_tracker_pose(id, tracker);
 ```
 At the end, you can also construct a ```ktvr::K2PosePacket``` and give it a time offset in which the tracker should update.<br>
 ```c++
 ktvr::K2PosePacket packet;
-packet.orientation = glm::quat(1.f, 0.f, 0.f, 0.f);
-packet.position = glm::vec3(0.f, 0.f, 0.f);
+packet.orientation = Eigen::Quaternionf(1.f, 0.f, 0.f, 0.f);
+packet.position = Eigen::Vector3f(0.f, 0.f, 0.f);
 packet.millisFromNow = 1000;
 ```
 Here, after calling ```ktvr::update_tracker_pose```, the tracker will update its pose right after waiting 1000 milliseconds.
@@ -45,14 +49,14 @@ Although, you can only do this until you spawn your new tracker by setting its s
 ```c++
 ktvr::update_tracker_data(id,
 		ktvr::K2TrackerData( // Constructed at the call itself
-			"/devices/Trackeror2000/YunYunTracker", 
+			"LHR-000000", 
 			Tracker_Handed));
 ```
 This function will return the tracker's id if it was successful or -1 for failure.<br>
 As said before, you can also construct some object to update the tracker later:
 ```c++
 auto data = ktvr::K2TrackerData(
-			"/devices/Trackeror2000/YunYunTracker", // Serial
+			"LHR-000000", // Serial
 			Tracker_Handed); // Tracker's role, see other pages
 
 ktvr::update_tracker_data(id, data); // Now update
@@ -63,7 +67,7 @@ and when needed you can poll data from it, straight to the function call.
 auto tracker = ktvr::K2TrackerBase();
 
 // Some time later
-tracker.data.serial = "/devices/Trackeror2000/YunYunTracker";
+tracker.data.serial = "LHR-000000";
 tracker.data.role = Tracker_Handed;
 
 // Some time later
@@ -72,7 +76,7 @@ ktvr::update_tracker_data(id, tracker.data);
 At the end, you can also construct a ```ktvr::K2DataPacket``` and give it a time offset in which the tracker should update.<br>
 ```c++
 ktvr::K2DataPacket packet;
-packet.serial = "/devices/Trackeror2000/YunYunTracker";
+packet.serial = "LHR-000000";
 packet.role = Tracker_Handed;
 packet.millisFromNow = 1000;
 ```
@@ -88,12 +92,11 @@ auto tracker = ktvr::K2TrackerBase();
 ktvr::add_tracker(tracker);
 
 // Change its pose
-tracker.pose.position = glm::vec3(1.f, 1.f, 0.f);
-tracker.pose.orientation = 
-    glm::quat(glm::vec3(0.f, glm::radians(90.f), 0.f));
+tracker.pose.position = Eigen::Vector3f(1, 1, 0);
+tracker.pose.orientation = Eigen::Quaternionf(0.707, 0.0, 0.707, 0.0);
 
 // Change its data, will happen only if it's not added yet
-tracker.data.serial = "/devices/Trackeror2000/YunYunTracker";
+tracker.data.serial = "LHR-000000";
 tracker.data.role = Tracker_Handed;
 
 // Change its data, can happen normally, let's say we want to turn it off
@@ -103,7 +106,7 @@ tracker.data.isActive = false;
 ktvr::update_tracker_data(tracker);
 ```
 Here, tracker will update everything it can.<br>
-Such an action should take about 3-4ms, since it will send 2 messages.<Br>
+Such an action should take about 2ms, since it will send 2 messages.<Br>
 
 
 Of course, you can check if the action succeed.<br>
