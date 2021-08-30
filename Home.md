@@ -1,5 +1,7 @@
 ## Welcome to the k2vr-application wiki!
 
+Wiki is up-to-date as of dff6aa8 on K2APP and 095809b on KTVR@experiments.
+
 Everything related to KinectToVR_API has ```K2API:``` prefixed and everything connected<br>
 with KinectToVR-EX itself has ```KTVR:``` prefixed, for K2VR-Application it is ```K2APP:```.<br>
 (More pages will be added over time and progress)
