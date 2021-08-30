@@ -23,6 +23,11 @@ You can select one role from ```KinectToVR_API.h```, ```ktvr::ITrackerType``` en
 
 Due to current API construction (and probably OpenVR), you cannot change the tracker's role <br>
 or serial after adding it to OpenVR's device list, that is - activating it / <br>
-setting it's ```state``` to ```true``` for the first time.<br>
+setting its ```state``` to ```true``` for the first time.<br>
 In wiki examples we're using role ```ktvr::Tracker_LeftFoot```, but actually it could be anything you want, <br>
 of course anything we want it to be, as long as it is described in the ```ktvr::ITrackerType``` enum.
+
+Declaration of this enum is located at https://github.com/KinectToVR/k2vr-application/blob/master/KinectToVR_API/KinectToVR_API.h#L135<br>
+after setting this up, it's used in the server at https://github.com/KinectToVR/k2vr-application/blob/master/driver_KinectToVR/K2Tracker.cpp#L246<br>
+for generating the tracker name, and at https://github.com/KinectToVR/k2vr-application/blob/master/driver_KinectToVR/K2Tracker.cpp#L261<br>
+for setting its role in SteamVR trackers menu.
