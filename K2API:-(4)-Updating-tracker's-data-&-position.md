@@ -7,7 +7,7 @@ ktvr::update_tracker_pose(id,
 			Eigen::Quaternionf(0.707, 0.0, 0.707, 0.0), // same as 0,PI/2,0
 			Eigen::Vector3f(1, 1, 0)));
 ```
-This function will return the tracker's id if it was successful or -1 for failure.<br>
+This function will return the tracker's ID if it was successful or -1 for failure.<br>
 As said before, you can also construct some object to update the tracker later:
 ```c++
 auto pose = ktvr::K2TrackerPose(
@@ -44,6 +44,7 @@ Here, after calling ```ktvr::update_tracker_pose```, the tracker will update its
 
 ## Updating tracker's data (Directly and with K2TrackerBase object)
 After you have successfully created your tracker, you're ready to update its data.<br>
+This way, you can also change prepended trackers' serials and roles.<br>
 You can either create a new data object or just cast one at the function all.<br>
 Although, you can only do this until you spawn your new tracker by setting its state to ```true```!
 ```c++
@@ -52,7 +53,7 @@ ktvr::update_tracker_data(id,
 			"LHR-000000", 
 			Tracker_Handed));
 ```
-This function will return the tracker's id if it was successful or -1 for failure.<br>
+This function will return the tracker's ID if it was successful or -1 for failure.<br>
 As said before, you can also construct some object to update the tracker later:
 ```c++
 auto data = ktvr::K2TrackerData(
@@ -84,7 +85,7 @@ Here, after calling ```ktvr::update_tracker_data```, the tracker will update its
 
 ## Updating whole tracker (Directly and with K2TrackerBase object)
 After you have successfully created and connected your tracker, or either if you haven't connected it yet, you still can update it.<br>
-You should use a base object for this. It will have its id set.<br>
+You should use a base object for this. It will have its ID set.<br>
 ```c++
 auto tracker = ktvr::K2TrackerBase();
 
@@ -110,7 +111,7 @@ Such an action should take about 2ms, since it will send 2 messages.<Br>
 
 
 Of course, you can check if the action succeed.<br>
-After calling any commnad, you can check if it returned success with<br>
+After calling any command, you can check if it returned success with<br>
 checking the ```success``` bool. You may also check the type.
 ```c++
 // Let's say we were updating a tracker.
