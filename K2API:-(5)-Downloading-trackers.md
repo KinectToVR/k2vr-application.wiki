@@ -15,6 +15,9 @@ auto tracker_downloaded = ktvr::download_tracker("LHR-000000");
 // Download via ID
 auto tracker_downloaded = ktvr::download_tracker(4);
 
+// Download via Role
+auto tracker_downloaded = ktvr::download_tracker(Tracker_Handed);
+
 // Overloads will take care of the passed type
 ```
 This function will return the tracker's TrackerBase if it was successful or an error code for failure.<br>
